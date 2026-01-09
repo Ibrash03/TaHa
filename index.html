@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тахир • Квест</title>
+<style>
+body, html { margin:0; padding:0; height:100%; font-family:'Segoe UI', sans-serif; overflow:hidden; color:white; }
+section { position:absolute; inset:0; display:none; justify-content:center; align-items:center; text-align:center; padding:30px; }
+section.active { display:flex; animation:fade 1s ease; }
+@keyframes fade { from {opacity:0; transform:scale(1.05);} to {opacity:1; transform:scale(1);} }
+
+.bg { background:url('bg.jpg') center/cover no-repeat; background-size:cover; }
+.overlay { background: rgba(0,0,0,0.65); padding:50px; border-radius:20px; max-width:700px; }
+
+h1 { font-size:48px; margin-bottom:15px; }
+h2 { font-size:28px; margin-bottom:15px; }
+p { font-size:18px; line-height:1.5; margin-bottom:20px; }
+
+button { padding:15px 35px; font-size:18px; border:none; border-radius:30px; cursor:pointer; background:linear-gradient(45deg,#ff416c,#ff4b2b); color:white; margin:10px; }
+
+input[type="text"] { padding:12px 15px; font-size:18px; border-radius:10px; border:none; margin-top:10px; width:200px; text-align:center; }
+</style>
+</head>
+<body>
+
+<audio id="music" src="2.mp3" loop></audio>
+
+<!-- Вступление -->
+<section class="active bg" id="s1">
+  <div class="overlay">
+    <h1>Сегодня ты не гость</h1>
+    <h2>Сегодня ты — главный персонаж</h2>
+    <p>
+      Люди рядом с тобой — на этот вечер уже не друзья.  
+      Они — твои задания.  
+      Могут подсказывать, но не помогут.  
+      Сегодня мы будем тебя мучить… и они это умеют 😏<br><br>
+      Чтобы пройти дальше, тебе нужно будет собрать буквы от них.  
+      Для этого придётся проявить Харизму, Смелость, Танцы, Выдержку, Алкоголь на силу, Храбрость, Бесстрашие.
+    </p>
+    <button onclick="start()">Я готов</button>
+  </div>
+</section>
+
+<!-- Испытания -->
+<section class="bg" id="s2">
+  <div class="overlay">
+    <h2>Испытания</h2>
+    <p>Твои испытания на сегодня (собирай буквы у гостей):</p>
+    <ul style="text-align:left; font-size:18px;">
+      <li>Харизма</li>
+      <li>Смелость</li>
+      <li>Мужское</li>
+      <li>Танцы</li>
+      <li>Выдержка</li>
+      <li>Алкоголь на силу</li>
+      <li>Храбрость</li>
+      <li>Память</li>
+      <li>Жадность</li>
+      <li>Знание</li>
+      <li>Физика</li>
+    </ul>
+    <p>После того как соберёшь все буквы, введи финальное слово:</p>
+    <input type="text" id="inputWord" placeholder="Введите слово">
+    <br>
+    <button onclick="checkFinalWord()">Проверить</button>
+  </div>
+</section>
+
+<!-- Финал -->
+<section class="bg" id="s3">
+  <div class="overlay">
+    <h1>🎉 ПОЗДРАВЛЯЕМ 🎉</h1>
+    <p>
+      Таха, ты красавчик и ты доказал, что ты <b>НЕПОБЕДИМЫЙ</b>!<br>
+      Эти испытания — лишь часть того, что ты переживаешь каждый день.  
+      Пусть 22 год будет полон смелости, силы и безумных идей!  
+      Но остальное тебе расскажут твои друзья, но этот подарок останется рядом навсегда.  
+      Благодаря этому QR-коду — люблю, ценю и уважаю.
+    </p>
+    <h2>С днём рождения! 🥂</h2>
+  </div>
+</section>
+
+<script>
+const finalWord = "НЕПОБЕДИМЫЙ";
+
+function start(){
+  next(2); // музыка НЕ запускается на старте
+}
+
+function next(n){
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+
+function checkFinalWord(){
+  const userInput = document.getElementById('inputWord').value.toUpperCase().trim();
+  if(userInput === finalWord){
+    // запускаем музыку на финале
+    const music = document.getElementById('music');
+    music.currentTime = 0;
+    music.play();
+    next(3);
+  } else {
+    alert("Неверное слово! Проверь буквы, которые дали тебе гости.");
+  }
+}
+</script>
+
+</body>
+</html>
